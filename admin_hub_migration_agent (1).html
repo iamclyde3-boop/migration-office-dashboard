@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Migration Office — Admin Hub</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/dist/tabler-icons.min.css">
+<style>
+:root{
+  --surface-0:#ffffff;
+  --surface-1:#f7f7f8;
+  --surface-2:#ffffff;
+  --border:#e5e5e7;
+  --border-strong:#d0d0d3;
+  --border-accent:#b9d4f5;
+  --bg-accent:#eaf2fd;
+  --text-primary:#1a1a1e;
+  --text-secondary:#4a4a52;
+  --text-muted:#8a8a92;
+  --text-accent:#1f6fd6;
+  --radius:6px;
+  --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+html,body{
+  margin:0;
+  padding:0;
+  background:#f0f0f2;
+  font-family:var(--font-sans);
+}
+body{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:100vh;
+  padding:20px;
+}
+.shell{
+  width:100%;
+  max-width:1100px;
+  box-shadow:0 1px 3px rgba(0,0,0,0.08);
+}
+</style>
+</head>
+<body>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+.shell{background:var(--surface-0);border-radius:12px;border:0.5px solid var(--border);overflow:hidden;font-family:var(--font-sans);}
+.sidebar{width:190px;background:var(--surface-1);border-right:0.5px solid var(--border);padding:14px 10px;flex-shrink:0;display:flex;flex-direction:column;gap:2px;}
+.main{flex:1;min-width:0;display:flex;flex-direction:column;}
+.topbar{padding:10px 18px;border-bottom:0.5px solid var(--border);background:var(--surface-2);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.topbar-title{font-size:15px;font-weight:500;color:var(--text-primary);display:flex;align-items:center;gap:8px;}
+.content{padding:16px 18px;overflow-y:auto;flex:1;}
+.nav-section{font-size:10px;font-weight:500;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;padding:8px 8px 4px;}
+.nav-item{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:var(--radius);font-size:13px;color:var(--text-secondary);cursor:pointer;border:none;background:none;font-family:var(--font-sans);width:100%;text-align:left;}
+.nav-item:hover{background:var(--surface-2);color:var(--text-primary);}
+.nav-item.active{background:var(--surface-2);color:var(--text-primary);font-weight:500;}
+.nav-item i{font-size:15px;color:var(--text-muted);flex-shrink:0;}
+.nav-item.active i{color:var(--text-accent);}
+.nav-sep{height:0.5px;background:var(--border);margin:8px 0;}
+.stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px;}
+.stat{background:var(--surface-1);border-radius:var(--radius);padding:10px 12px;}
+.stat-lbl{font-size:11px;color:var(--text-muted);margin-bottom:3px;}
+.stat-val{font-size:20px;font-weight:500;color:var(--text-primary);}
+.stat-val.green{color:#1D9E75;}
+.stat-val.amber{color:#BA7517;}
+.stat-val.red{color:#A32D2D;}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.section-title{font-size:13px;font-weight:500;color:var(--text-primary);}
+.section-action{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--text-accent);cursor:pointer;background:none;border:none;font-family:var(--font-sans);}
+.card{background:var(--surface-2);border:0.5px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:8px;}
+.card:hover{border-color:var(--border-strong);}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.tag{font-size:11px;padding:2px 7px;border-radius:4px;font-weight:500;white-space:nowrap;}
+.tag-lodgement{background:#E6F1FB;color:#0C447C;}
+.tag-agreement{background:#EEEDFE;color:#3C3489;}
+.tag-invoice{background:#E1F5EE;color:#085041;}
+.tag-receipt{background:#FAEEDA;color:#633806;}
+.tag-letter{background:#FBEAF0;color:#72243E;}
+.tag-lmt{background:#FAECE7;color:#712B13;}
+.tag-advert{background:#EAF3DE;color:#27500A;}
+.tag-other{background:var(--surface-1);color:var(--text-secondary);}
+.doc-name{font-size:13px;font-weight:500;color:var(--text-primary);}
+.doc-meta{font-size:12px;color:var(--text-muted);margin-top:2px;}
+.btn-sm{display:flex;align-items:center;gap:4px;padding:5px 10px;border-radius:var(--radius);border:0.5px solid var(--border-strong);background:transparent;color:var(--text-secondary);font-size:12px;font-family:var(--font-sans);cursor:pointer;white-space:nowrap;}
+.btn-sm:hover{background:var(--surface-1);}
+.btn-accent{border-color:var(--border-accent);color:var(--text-accent);background:var(--bg-accent);}
+.pay-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:0.5px solid var(--border);font-size:13px;}
+.pay-row:last-child{border-bottom:none;}
+.pay-name{flex:1;color:var(--text-primary);font-weight:500;}
+.pay-amt{font-weight:500;color:var(--text-primary);}
+.pay-status{font-size:11px;padding:2px 7px;border-radius:4px;font-weight:500;}
+.paid{background:#E1F5EE;color:#085041;}
+.partial{background:#FAEEDA;color:#633806;}
+.unpaid{background:#FCEBEB;color:#791F1F;}
+.task-row{display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-bottom:0.5px solid var(--border);}
+.task-row:last-child{border-bottom:none;}
+.task-check{margin-top:2px;accent-color:#1D9E75;cursor:pointer;width:13px;height:13px;flex-shrink:0;}
+.task-label{font-size:13px;color:var(--text-primary);flex:1;}
+.task-label.done{text-decoration:line-through;color:var(--text-muted);}
+.task-due{font-size:11px;color:var(--text-muted);white-space:nowrap;}
+.task-due.urgent{color:#A32D2D;font-weight:500;}
+.deadline-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:0.5px solid var(--border);font-size:13px;}
+.deadline-row:last-child{border-bottom:none;}
+.deadline-bar{width:4px;height:32px;border-radius:2px;flex-shrink:0;}
+.deadline-client{font-weight:500;color:var(--text-primary);}
+.deadline-desc{font-size:12px;color:var(--text-muted);}
+.deadline-date{font-size:12px;margin-left:auto;white-space:nowrap;}
+.comms-row{display:flex;gap:10px;padding:8px 0;border-bottom:0.5px solid var(--border);}
+.comms-row:last-child{border-bottom:none;}
+.comms-avatar{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0;background:var(--bg-accent);color:var(--text-accent);}
+.comms-body{flex:1;min-width:0;}
+.comms-name{font-size:13px;font-weight:500;color:var(--text-primary);}
+.comms-msg{font-size:12px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.comms-time{font-size:11px;color:var(--text-muted);white-space:nowrap;}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.folder-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px;}
+.folder-card{background:var(--surface-2);border:0.5px solid var(--border);border-radius:10px;padding:12px;cursor:pointer;display:flex;flex-direction:column;gap:6px;}
+.folder-card:hover{border-color:var(--border-accent);background:var(--bg-accent);}
+.folder-card:hover .folder-name{color:var(--text-accent);}
+.folder-icon{font-size:20px;color:var(--text-muted);}
+.folder-card:hover .folder-icon{color:var(--text-accent);}
+.folder-name{font-size:13px;font-weight:500;color:var(--text-primary);}
+.folder-count{font-size:11px;color:var(--text-muted);}
+</style>
+
+<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Admin hub mockup for migration agent office management including documents, payments, deadlines, tasks, and communications.</h2>
+
+<div class="shell">
+  <div style="display:flex;height:620px;">
+
+    <div class="sidebar">
+      <div style="padding:4px 8px 10px;border-bottom:0.5px solid var(--border);margin-bottom:6px;">
+        <div style="font-size:14px;font-weight:500;color:var(--text-primary);">Admin hub</div>
+        <div style="font-size:11px;color:var(--text-muted);">Migration office</div>
+      </div>
+      <div class="nav-section">Overview</div>
+      <button class="nav-item active" onclick="showView('dashboard')"><i class="ti ti-home" aria-hidden="true"></i>Dashboard</button>
+      <div class="nav-section">Documents</div>
+      <button class="nav-item" onclick="showView('docs')"><i class="ti ti-files" aria-hidden="true"></i>All documents</button>
+      <button class="nav-item" onclick="showView('templates')"><i class="ti ti-template" aria-hidden="true"></i>Templates</button>
+      <div class="nav-section">Finance</div>
+      <button class="nav-item" onclick="showView('payments')"><i class="ti ti-cash" aria-hidden="true"></i>Payments</button>
+      <div class="nav-section">Operations</div>
+      <button class="nav-item" onclick="showView('deadlines')"><i class="ti ti-clock" aria-hidden="true"></i>Deadlines</button>
+      <button class="nav-item" onclick="showView('tasks')"><i class="ti ti-checklist" aria-hidden="true"></i>My tasks</button>
+      <button class="nav-item" onclick="showView('comms')"><i class="ti ti-mail" aria-hidden="true"></i>Comms log</button>
+      <div class="nav-sep"></div>
+      <button class="nav-item" onclick="showView('settings')"><i class="ti ti-settings" aria-hidden="true"></i>Settings</button>
+    </div>
+
+    <div class="main">
+      <div class="topbar">
+        <div class="topbar-title" id="top-title"><i class="ti ti-home" aria-hidden="true"></i>Dashboard</div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn-sm"><i class="ti ti-search" style="font-size:13px;" aria-hidden="true"></i></button>
+          <button class="btn-sm btn-accent" onclick="showView('docs')"><i class="ti ti-plus" style="font-size:13px;" aria-hidden="true"></i> New document</button>
+        </div>
+      </div>
+
+      <div class="content" id="view-content">
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const views = {
+  dashboard: {
+    icon:'ti-home', title:'Dashboard',
+    render: () => `
+      <div class="stat-grid">
+        <div class="stat"><div class="stat-lbl">Active clients</div><div class="stat-val">8</div></div>
+        <div class="stat"><div class="stat-lbl">Docs this month</div><div class="stat-val green">14</div></div>
+        <div class="stat"><div class="stat-lbl">Payments due</div><div class="stat-val amber">RM 3,200</div></div>
+        <div class="stat"><div class="stat-lbl">Urgent deadlines</div><div class="stat-val red">2</div></div>
+      </div>
+      <div class="two-col">
+        <div>
+          <div class="section-head"><span class="section-title">Recent documents</span><button class="section-action" onclick="showView('docs')">View all <i class="ti ti-arrow-right" style="font-size:12px;" aria-hidden="true"></i></button></div>
+          <div class="card"><div class="row"><div><div class="doc-name">Lodgement — Ahmad Razali</div><div class="doc-meta">Created Jul 6</div></div><span class="tag tag-lodgement">Lodgement</span></div></div>
+          <div class="card"><div class="row"><div><div class="doc-name">Invoice #0042 — Siti Norzahra</div><div class="doc-meta">Created Jul 5</div></div><span class="tag tag-invoice">Invoice</span></div></div>
+          <div class="card"><div class="row"><div><div class="doc-name">Client agreement — Ravi Kumar</div><div class="doc-meta">Created Jul 4</div></div><span class="tag tag-agreement">Agreement</span></div></div>
+        </div>
+        <div>
+          <div class="section-head"><span class="section-title">Upcoming deadlines</span><button class="section-action" onclick="showView('deadlines')">View all <i class="ti ti-arrow-right" style="font-size:12px;" aria-hidden="true"></i></button></div>
+          <div class="card" style="padding:8px 14px;">
+            <div class="deadline-row"><div class="deadline-bar" style="background:#E24B4A;"></div><div><div class="deadline-client">Maria Santos</div><div class="deadline-desc">Visa submission due</div></div><div class="deadline-date" style="color:#A32D2D;font-weight:500;">Jul 9</div></div>
+            <div class="deadline-row"><div class="deadline-bar" style="background:#EF9F27;"></div><div><div class="deadline-client">Ravi Kumar</div><div class="deadline-desc">Docs complete by</div></div><div class="deadline-date" style="color:#BA7517;">Jul 12</div></div>
+            <div class="deadline-row"><div class="deadline-bar" style="background:#1D9E75;"></div><div><div class="deadline-client">Priya Nair</div><div class="deadline-desc">Follow-up letter</div></div><div class="deadline-date" style="color:var(--text-muted);">Jul 18</div></div>
+          </div>
+          <div class="section-head" style="margin-top:12px;"><span class="section-title">My tasks today</span><button class="section-action" onclick="showView('tasks')">View all <i class="ti ti-arrow-right" style="font-size:12px;" aria-hidden="true"></i></button></div>
+          <div class="card" style="padding:8px 14px;">
+            <div class="task-row"><input type="checkbox" class="task-check" onchange="toggleTask(this)"><span class="task-label">Send LMT draft to David Lim</span><span class="task-due urgent">Today</span></div>
+            <div class="task-row"><input type="checkbox" class="task-check" onchange="toggleTask(this)"><span class="task-label">Follow up Siti — missing payslips</span><span class="task-due urgent">Today</span></div>
+            <div class="task-row"><input type="checkbox" class="task-check" onchange="toggleTask(this)"><span class="task-label">Prepare advertisement for Ling Wei</span><span class="task-due">Jul 9</span></div>
+          </div>
+        </div>
+      </div>`
+  },
+  docs: {
+    icon:'ti-files', title:'All documents',
+    render: () => `
+      <div class="folder-grid">
+        <div class="folder-card"><i class="ti ti-file-text folder-icon" aria-hidden="true"></i><div class="folder-name">Lodgement forms</div><div class="folder-count">6 files</div></div>
+        <div class="folder-card"><i class="ti ti-file-certificate folder-icon" aria-hidden="true"></i><div class="folder-name">Client agreements</div><div class="folder-count">8 files</div></div>
+        <div class="folder-card"><i class="ti ti-receipt folder-icon" aria-hidden="true"></i><div class="folder-name">Invoices</div><div class="folder-count">12 files</div></div>
+        <div class="folder-card"><i class="ti ti-receipt-2 folder-icon" aria-hidden="true"></i><div class="folder-name">Receipts</div><div class="folder-count">9 files</div></div>
+        <div class="folder-card"><i class="ti ti-mail folder-icon" aria-hidden="true"></i><div class="folder-name">Letter of support</div><div class="folder-count">4 files</div></div>
+        <div class="folder-card"><i class="ti ti-speakerphone folder-icon" aria-hidden="true"></i><div class="folder-name">Advertisements</div><div class="folder-count">3 files</div></div>
+        <div class="folder-card"><i class="ti ti-file-import folder-icon" aria-hidden="true"></i><div class="folder-name">LMT documents</div><div class="folder-count">5 files</div></div>
+        <div class="folder-card"><i class="ti ti-writing folder-icon" aria-hidden="true"></i><div class="folder-name">Cover letters</div><div class="folder-count">7 files</div></div>
+        <div class="folder-card"><i class="ti ti-folder folder-icon" aria-hidden="true"></i><div class="folder-name">Other / misc</div><div class="folder-count">2 files</div></div>
+      </div>
+      <div class="section-head"><span class="section-title">Recent files</span></div>
+      <div class="card"><div class="row"><div><div class="doc-name">Lodgement form — Ahmad Razali</div><div class="doc-meta">Jul 6 · Visa application</div></div><div style="display:flex;gap:6px;align-items:center;"><span class="tag tag-lodgement">Lodgement</span><button class="btn-sm"><i class="ti ti-download" style="font-size:12px;" aria-hidden="true"></i></button></div></div></div>
+      <div class="card"><div class="row"><div><div class="doc-name">Invoice #0042 — Siti Norzahra</div><div class="doc-meta">Jul 5 · PR application</div></div><div style="display:flex;gap:6px;align-items:center;"><span class="tag tag-invoice">Invoice</span><button class="btn-sm"><i class="ti ti-download" style="font-size:12px;" aria-hidden="true"></i></button></div></div></div>
+      <div class="card"><div class="row"><div><div class="doc-name">Support letter — Maria Santos</div><div class="doc-meta">Jul 4 · Family visa</div></div><div style="display:flex;gap:6px;align-items:center;"><span class="tag tag-letter">Letter</span><button class="btn-sm"><i class="ti ti-download" style="font-size:12px;" aria-hidden="true"></i></button></div></div></div>
+      <div class="card"><div class="row"><div><div class="doc-name">LMT report — David Lim</div><div class="doc-meta">Jul 3 · PR application</div></div><div style="display:flex;gap:6px;align-items:center;"><span class="tag tag-lmt">LMT</span><button class="btn-sm"><i class="ti ti-download" style="font-size:12px;" aria-hidden="true"></i></button></div></div></div>
+      <div class="card"><div class="row"><div><div class="doc-name">Advertisement — Ling Wei</div><div class="doc-meta">Jul 2 · PR application</div></div><div style="display:flex;gap:6px;align-items:center;"><span class="tag tag-advert">Advert</span><button class="btn-sm"><i class="ti ti-download" style="font-size:12px;" aria-hidden="true"></i></button></div></div></div>`
+  },
+  templates: {
+    icon:'ti-template', title:'Templates',
+    render: () => `
+      <div style="margin-bottom:12px;font-size:13px;color:var(--text-muted);">Click a template to auto-fill with client info and generate the document.</div>
+      <div class="two-col">
+        <div>
+          <div class="section-head"><span class="section-title">Migration documents</span></div>
+          ${[['Lodgement form','tag-lodgement','Lodgement'],['LMT document','tag-lmt','LMT'],['Advertisement template','tag-advert','Advert'],['Statutory declaration','tag-other','Statutory']].map(([n,t,l])=>`
+          <div class="card" style="cursor:pointer;" onclick="sendPrompt('Generate a ${n} template for a migration client with fields for client name, case type, date, and reference number')">
+            <div class="row"><div><div class="doc-name">${n}</div><div class="doc-meta">Auto-fill from client</div></div><div style="display:flex;gap:6px;align-items:center;"><span class="tag ${t}">${l}</span><button class="btn-sm btn-accent">Use ↗</button></div></div>
+          </div>`).join('')}
+        </div>
+        <div>
+          <div class="section-head"><span class="section-title">Admin documents</span></div>
+          ${[['Client agreement','tag-agreement','Agreement'],['Invoice','tag-invoice','Invoice'],['Payment receipt','tag-receipt','Receipt'],['Letter of support','tag-letter','Letter'],['Cover letter','tag-letter','Cover letter'],['Follow-up letter','tag-letter','Follow-up']].map(([n,t,l])=>`
+          <div class="card" style="cursor:pointer;" onclick="sendPrompt('Generate a ${n} template for a migration agent with professional formatting, fields for client name, date, reference number, and relevant details')">
+            <div class="row"><div><div class="doc-name">${n}</div><div class="doc-meta">Auto-fill from client</div></div><div style="display:flex;gap:6px;align-items:center;"><span class="tag ${t}">${l}</span><button class="btn-sm btn-accent">Use ↗</button></div></div>
+          </div>`).join('')}
+        </div>
+      </div>`
+  },
+  payments: {
+    icon:'ti-cash', title:'Payments and fees',
+    render: () => `
+      <div class="stat-grid">
+        <div class="stat"><div class="stat-lbl">Total collected</div><div class="stat-val green">RM 12,400</div></div>
+        <div class="stat"><div class="stat-lbl">Outstanding</div><div class="stat-val amber">RM 3,200</div></div>
+        <div class="stat"><div class="stat-lbl">Paid this month</div><div class="stat-val">6</div></div>
+        <div class="stat"><div class="stat-lbl">Overdue</div><div class="stat-val red">1</div></div>
+      </div>
+      <div class="section-head"><span class="section-title">Client payment tracker</span><button class="btn-sm btn-accent"><i class="ti ti-plus" style="font-size:12px;" aria-hidden="true"></i> Add payment</button></div>
+      <div class="card" style="padding:8px 14px;">
+        ${[['Ahmad Razali','Visa application','RM 1,500','RM 0','unpaid','Unpaid'],['Siti Norzahra','PR application','RM 3,500','RM 1,500','partial','Partial'],['Ravi Kumar','Work permit','RM 2,000','RM 2,000','paid','Paid'],['Maria Santos','Family visa','RM 1,800','RM 1,800','paid','Paid'],['Ling Wei','PR application','RM 3,500','RM 1,750','partial','Partial'],['John Tan','Work permit','RM 2,000','RM 2,000','paid','Paid'],['Priya Nair','Visa application','RM 1,500','RM 1,500','paid','Paid'],['David Lim','PR application','RM 3,500','RM 2,000','partial','Partial']].map(([name,type,total,paid,cls,label])=>`
+        <div class="pay-row">
+          <div style="width:28px;height:28px;border-radius:50%;background:var(--bg-accent);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;color:var(--text-accent);flex-shrink:0;">${name.split(' ').map(w=>w[0]).join('')}</div>
+          <div class="pay-name">${name}<div style="font-size:11px;color:var(--text-muted);font-weight:400;">${type}</div></div>
+          <div style="font-size:12px;color:var(--text-muted);white-space:nowrap;">Paid: ${paid}</div>
+          <div class="pay-amt">${total}</div>
+          <span class="pay-status ${cls}">${label}</span>
+          <button class="btn-sm"><i class="ti ti-receipt" style="font-size:12px;" aria-hidden="true"></i></button>
+        </div>`).join('')}
+      </div>`
+  },
+  deadlines: {
+    icon:'ti-clock', title:'Deadlines and due dates',
+    render: () => `
+      <div class="section-head"><span class="section-title">This week</span></div>
+      <div class="card" style="padding:8px 14px;">
+        ${[['#E24B4A','Maria Santos','Visa submission deadline','Jul 9'],['#EF9F27','Ahmad Razali','Lodgement form due','Jul 9'],['#EF9F27','Ravi Kumar','Documents complete by','Jul 12']].map(([c,cl,d,dt])=>`
+        <div class="deadline-row"><div class="deadline-bar" style="background:${c};"></div><div style="flex:1;"><div class="deadline-client">${cl}</div><div class="deadline-desc">${d}</div></div><div class="deadline-date" style="color:${c};font-weight:500;">${dt}</div></div>`).join('')}
+      </div>
+      <div class="section-head" style="margin-top:12px;"><span class="section-title">Later this month</span></div>
+      <div class="card" style="padding:8px 14px;">
+        ${[['#1D9E75','Priya Nair','Follow-up letter send','Jul 18'],['#1D9E75','Siti Norzahra','Case review scheduled','Jul 20'],['#1D9E75','David Lim','LMT report deadline','Jul 22'],['#1D9E75','Ling Wei','Authority response expected','Jul 25'],['#1D9E75','John Tan','Work permit renewal','Jul 28']].map(([c,cl,d,dt])=>`
+        <div class="deadline-row"><div class="deadline-bar" style="background:${c};"></div><div style="flex:1;"><div class="deadline-client">${cl}</div><div class="deadline-desc">${d}</div></div><div class="deadline-date" style="color:var(--text-muted);">${dt}</div></div>`).join('')}
+      </div>`
+  },
+  tasks: {
+    icon:'ti-checklist', title:'My tasks',
+    render: () => `
+      <div class="section-head"><span class="section-title">Today</span><button class="btn-sm btn-accent"><i class="ti ti-plus" style="font-size:12px;" aria-hidden="true"></i> Add task</button></div>
+      <div class="card" style="padding:8px 14px;" id="task-list">
+        ${[['Send LMT draft to David Lim','Today',true],['Follow up Siti — missing payslips','Today',true],['Prepare advertisement for Ling Wei','Today',false],['Draft invoice #0043 for Ahmad','Today',false]].map(([t,d,u],i)=>`
+        <div class="task-row" id="tr${i}"><input type="checkbox" class="task-check" onchange="toggleTask(this,${i})"><span class="task-label" id="tl${i}">${t}</span><span class="task-due${u?' urgent':''}">${d}</span></div>`).join('')}
+      </div>
+      <div class="section-head" style="margin-top:12px;"><span class="section-title">Upcoming</span></div>
+      <div class="card" style="padding:8px 14px;">
+        ${[['Prepare visa submission — Maria Santos','Jul 9'],['Review PR docs — Ling Wei','Jul 10'],['Send receipt to Ravi Kumar','Jul 11'],['Schedule call — Ahmad Razali','Jul 12'],['Prepare cover letter — Priya Nair','Jul 14']].map(([t,d],i)=>`
+        <div class="task-row"><input type="checkbox" class="task-check" onchange="toggleTask(this)"><span class="task-label">${t}</span><span class="task-due">${d}</span></div>`).join('')}
+      </div>`
+  },
+  comms: {
+    icon:'ti-mail', title:'Communications log',
+    render: () => `
+      <div class="section-head"><span class="section-title">Recent communications</span><button class="btn-sm btn-accent"><i class="ti ti-plus" style="font-size:12px;" aria-hidden="true"></i> Log comms</button></div>
+      <div class="card" style="padding:8px 14px;">
+        ${[['AR','Ahmad Razali','Sent lodgement form via email. Awaiting signature.','Jul 6','#bg-accent'],['SN','Siti Norzahra','Followed up on missing payslips. Client said sending tomorrow.','Jul 5',''],['MS','Maria Santos','Called re: visa submission deadline. Client confirmed all ready.','Jul 5',''],['RK','Ravi Kumar','Sent client agreement. Received signed copy.','Jul 4',''],['LW','Ling Wei','Email sent — advertisement draft for review.','Jul 3',''],['DL','David Lim','WhatsApp — LMT update. Client has questions about timeline.','Jul 2',''],['PN','Priya Nair','Receipt sent after payment received.','Jul 1',''],['JT','John Tan','Follow-up email — work permit status update.','Jun 30','']].map(([init,name,msg,date])=>`
+        <div class="comms-row">
+          <div class="comms-avatar">${init}</div>
+          <div class="comms-body"><div class="comms-name">${name} <span style="font-size:11px;color:var(--text-muted);font-weight:400;">${date}</span></div><div class="comms-msg">${msg}</div></div>
+        </div>`).join('')}
+      </div>`
+  },
+  settings: {
+    icon:'ti-settings', title:'Settings',
+    render: () => `
+      <div class="card">
+        <div class="section-title" style="margin-bottom:12px;">Office details</div>
+        <div style="display:grid;gap:10px;">
+          <div><div style="font-size:12px;color:var(--text-muted);margin-bottom:4px;">Agent name</div><input style="width:100%;padding:7px 10px;border:0.5px solid var(--border);border-radius:var(--radius);font-size:13px;background:var(--surface-1);color:var(--text-primary);font-family:var(--font-sans);" value="[Agent name]"></div>
+          <div><div style="font-size:12px;color:var(--text-muted);margin-bottom:4px;">Business name</div><input style="width:100%;padding:7px 10px;border:0.5px solid var(--border);border-radius:var(--radius);font-size:13px;background:var(--surface-1);color:var(--text-primary);font-family:var(--font-sans);" value="[Business name]"></div>
+          <div><div style="font-size:12px;color:var(--text-muted);margin-bottom:4px;">Email</div><input style="width:100%;padding:7px 10px;border:0.5px solid var(--border);border-radius:var(--radius);font-size:13px;background:var(--surface-1);color:var(--text-primary);font-family:var(--font-sans);" value="[Email address]"></div>
+          <div><div style="font-size:12px;color:var(--text-muted);margin-bottom:4px;">License / registration no.</div><input style="width:100%;padding:7px 10px;border:0.5px solid var(--border);border-radius:var(--radius);font-size:13px;background:var(--surface-1);color:var(--text-primary);font-family:var(--font-sans);" value="[License number]"></div>
+        </div>
+      </div>`
+  }
+};
+
+function showView(key) {
+  const v = views[key];
+  if(!v) return;
+  document.getElementById('top-title').innerHTML = `<i class="ti ${v.icon}" aria-hidden="true"></i>${v.title}`;
+  document.getElementById('view-content').innerHTML = v.render();
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(el => {
+    if(el.getAttribute('onclick') && el.getAttribute('onclick').includes(`'${key}'`)) el.classList.add('active');
+  });
+}
+
+function toggleTask(el, idx) {
+  const label = el.parentElement.querySelector('.task-label');
+  if(label) label.classList.toggle('done', el.checked);
+}
+
+showView('dashboard');
+</script>
+<script>
+// Fallback for the Claude-artifact-only sendPrompt() function used by template "Use" buttons
+if (typeof sendPrompt !== 'function') {
+  window.sendPrompt = function(text) {
+    alert('This is a static mockup, so this button can\'t generate a document here.\n\nIn the original Claude artifact this would ask:\n"' + text + '"');
+  };
+}
+</script>
+</body>
+</html>
